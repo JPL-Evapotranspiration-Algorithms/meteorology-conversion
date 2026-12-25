@@ -185,7 +185,7 @@ def calculate_surface_pressure(elevation_m: Union[Raster, np.ndarray], Ta_C: Uni
         Stull, R. B. (2017). Practical Meteorology.
     """
     # Convert Celsius to Kelvin for the barometric formula
-    Ta_K = kelvin_to_celsius(Ta_C)
+    Ta_K = celcius_to_kelvin(Ta_C)
     # Barometric formula for surface pressure at elevation
     Ps_Pa = 101325.0 * (1.0 - 0.0065 * elevation_m / Ta_K) ** (9.807 / (0.0065 * 287.0))  # [Pa]
     return Ps_Pa
